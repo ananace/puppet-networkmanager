@@ -15,6 +15,10 @@ class networkmanager (
     }
     package { $nm_package:
       ensure => latest,
+      before => [
+        File['/etc/NetworkManager/system-connections'],
+        File['/etc/NetworkManager/conf.d'],
+      ],
     }
   }
 
