@@ -29,7 +29,16 @@ describe 'networkmanager' do
           .with_require("Package[#{nm_package}]")
       end
 
-      it { is_expected.to contain_package(nm_package).with_ensure('latest') }
+      it do
+        is_expected.to contain_package(nm_package)
+          .with_ensure('latest')
+          .with_before(
+            [
+              'File[/etc/NetworkManager/system-connections]',
+              'File[/etc/NetworkManager/conf.d]',
+            ],
+          )
+      end
 
       it do
         is_expected.to contain_file('/etc/NetworkManager/system-connections')
